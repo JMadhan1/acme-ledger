@@ -1,0 +1,10 @@
+# ACME Ledger service dependencies
+# NOTE: several of these are intentionally outdated / unmaintained crypto libs.
+flask==2.0.1
+requests==2.22.0
+
+# --- crypto (deliberately weak / legacy) ---
+pycrypto==2.6.1
+pyOpenSSL==19.1.0
+rsa==4.0
+cryptography==3.3.2
