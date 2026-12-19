@@ -1,0 +1,26 @@
+name: ECDAT post-quantum scan
+
+# Fail-fast crypto governance: scan every push and PR for quantum-vulnerable
+# cryptography and upload the results to GitHub's Security tab (code scanning).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  crypto-scan:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write   # required to upload SARIF to code scanning
+    steps:
+      - name: Scan repository with ECDAT
+        run: |
+          curl -sSf \
+            "https://ecdat.jmadhan.me/sarif?repo=https://github.com/${{ github.repository }}" \
+            -o ecdat.sarif
+
+      - name: Upload results to GitHub code scanning
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ecdat.sarif
+          category: ecdat
